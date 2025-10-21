@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍪TopCookie🍪 - Sorteio Oficial</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f8e8d0;
+      color: #4b2e05;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      background-color: #f1d3a8;
+      color: #4b2e05;
+      padding: 30px 20px;
+      box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 1.1em;
+      color: #6a3e08;
+      margin-top: 5px;
+    }
+
+    main {
+      max-width: 500px;
+      margin: 40px auto;
+      background-color: #fffaf2;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #4b2e05;
+    }
+
+    label {
+      font-weight: 600;
+      color: #4b2e05;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #d1b897;
+      border-radius: 10px;
+      font-size: 1em;
+      background-color: #fff8ee;
+      /* Força a escrita em MAIÚSCULAS para os códigos */
+      text-transform: uppercase; 
+    }
+
+    .codigo-container {
+      margin-bottom: 15px;
+    }
+
+    .add-btn {
+      background-color: #ffcb6b;
+      color: #4b2e05;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .add-btn:hover {
+      background-color: #ffb347;
+      transform: scale(1.03);
+    }
+
+    button[type="submit"] {
+      background-color: #ffcb6b;
+      color: #4b2e05;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      width: 100%;
+      font-size: 1.1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #ffb347;
+      transform: scale(1.03);
+    }
+
+    .regras {
+      background-color: #fff3d9;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 25px;
+      font-size: 0.95em;
+    }
+
+    .regras h3 {
+      color: #4b2e05;
+      margin-top: 0;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9em;
+      background-color: #f1d3a8;
+      color: #4b2e05;
+      margin-top: 30px;
+    }
+
+    .resultado {
+      display: none;
+      margin-top: 25px;
+      background-color: #fffaf2; /* Fundo mais claro para destaque */
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      border: 1px solid #d1b897;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .resultado h3 {
+      margin: 0 0 10px 0;
+      color: #4b2e05;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #e0d0b7;
+    }
+
+    th {
+      background-color: #ffcb6b;
+      color: #4b2e05;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍪TopCookie🍪</h1>
+    <p>Participe do nosso sorteio!</p>
+  </header>
+
+  <main>
+    <h2>Cadastre seus códigos</h2>
+    <p>Insira pelo menos 2 códigos válidos. Cada código = 1 bilhete no sorteio!</p>
+
+    <form id="sorteioForm">
+      <label for="nome">Nome Completo</label>
+      <input type="text" id="nome" placeholder="Digite seu nome completo" required />
+
+      <label for="whatsapp">WhatsApp</label>
+      <input type="text" id="whatsapp" placeholder="(00) 00000-0000" required />
+
+      <label>Códigos das embalagens</label>
+      <div id="codigosContainer">
+        <div class="codigo-container">
+          <input type="text" name="codigo" placeholder="Ex: C001 ou D548" maxlength="4" required />
+        </div>
+        <div class="codigo-container">
+          <input type="text" name="codigo" placeholder="Ex: A123 ou Z999" maxlength="4" required />
+        </div>
+      </div>
+
+      <button type="button" class="add-btn" id="addCodigo">+ Adicionar outro código</button>
+      <button type="submit">Confirmar Participação</button>
+    </form>
+
+    <div class="resultado" id="resultadoBox">
+      </div>
+
+    <div class="regras">
+      <h3>📜 Regras do Sorteio</h3>
+      <ul>
+        <li>Cada código de embalagem válido = 1 bilhete virtual.</li>
+        <li>É necessário inserir no mínimo 2 códigos válidos.</li>
+        <li>**Atenção:** Códigos inválidos (falsos ou já usados) serão rejeitados.</li>
+        <li>Quanto mais códigos válidos, mais chances de ganhar!</li>
+        <li>A data do sorteio será divulgada em breve.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 🍪TopCookie🍪 - Todos os direitos reservados
+  </footer>
+
+  <script>
+    const addBtn = document.getElementById("addCodigo");
+    const container = document.getElementById("codigosContainer");
+    const form = document.getElementById("sorteioForm");
+    const resultadoBox = document.getElementById("resultadoBox");
+    // VERIFIQUE SE ESTE URL ESTÁ CORRETO APÓS O DEPLOY NO GAS!
+    const scriptURL = "https://script.google.com/macros/s/AKfycby9T9YiP5yS7aES9CA5SiNlIxKP1iGsQt_pZw-saLnWiBl1goB_w2oyYQrHPk5JOwiP/exec";
+  
+    // Mapeamento de motivos de rejeição para português
+    const motivoMap = {
+        'usado': 'Já resgatado por outra pessoa',
+        'inexistente': 'Código inválido / não existe na lista',
+        'duplicado': 'Código duplicado nesta submissão'
+    };
+
+    addBtn.addEventListener("click", () => {
+      const newField = document.createElement("div");
+      newField.classList.add("codigo-container");
+      newField.innerHTML = '<input type="text" name="codigo" placeholder="Código da embalagem" maxlength="4" />';
+      container.appendChild(newField);
+    });
+
+    // Função para gerar o HTML de resultados, incluindo rejeitados
+    function buildResultTable(nome, whatsapp, acceptedCount, rejectedCodes, isError = false) {
+        let title = isError ? "⚠️ Tentativa Não Aceita" : "🎉 Participação Confirmada!";
+        let tableHeader = isError ? "Bilhetes Válidos: 0" : `Bilhetes Válidos: ${acceptedCount}`;
+        let message = isError ? "Nenhum bilhete foi gerado. Verifique os códigos rejeitados abaixo." : "Veja abaixo o resumo da sua inscrição:";
+
+        let html = `
+            <h3>${title}</h3>
+            <p>${message}</p>
+            <table>
+                <tr><th>Nome</th><th>WhatsApp</th><th>Total de Bilhetes</th></tr>
+                <tr><td>${nome}</td><td>${whatsapp}</td><td>${acceptedCount}</td></tr>
+        `;
+
+        if (rejectedCodes && rejectedCodes.length > 0) {
+            const rejectedList = rejectedCodes.map(item => `
+                <li>
+                    <strong>${item.codigo}</strong> 
+                    (Motivo: ${motivoMap[item.motivo] || item.motivo})
+                </li>
+            `).join('');
+            
+            html += `
+                <tr><td colspan="3" style="text-align: left; padding-top: 15px; background-color: #fff3d9; border-bottom: none;">
+                    <strong style="color: #c90000;">❌ Códigos Não Aceitos (${rejectedCodes.length}):</strong>
+                    <ul style="margin-top: 5px; padding-left: 20px; color: #c90000; list-style-type: none;">
+                        ${rejectedList}
+                    </ul>
+                </td></tr>
+            `;
+        }
+
+        html += `</table><p>Boa sorte no sorteio! 🍀</p>`;
+        
+        return html;
+    }
+
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value.trim();
+      const whatsapp = document.getElementById("whatsapp").value.trim();
+      
+      // Coleta os códigos e garante que estejam em MAIÚSCULAS para validação
+      const codigos = Array.from(document.querySelectorAll('input[name="codigo"]'))
+        .map(input => input.value.trim().toUpperCase())
+        .filter(c => c.length === 4); // Filtra por códigos de 4 dígitos
+
+      if (codigos.length < 2) {
+        alert("Você precisa inserir pelo menos 2 códigos válidos (4 dígitos) para prosseguir.");
+        return;
+      }
+      
+      const uniqueCodigos = [...new Set(codigos)];
+      if (codigos.length !== uniqueCodigos.length) {
+          alert("Atenção: Você inseriu códigos duplicados no formulário. Por favor, insira apenas códigos únicos e tente novamente.");
+          return;
+      }
+
+      // Oculta/Desabilita o botão
+      const submitButton = form.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      submitButton.textContent = 'Verificando Códigos...';
+      resultadoBox.style.display = "none"; 
+
+      try {
+        const response = await fetch(scriptURL, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            nome: nome,
+            whatsapp: whatsapp,
+            codigos: uniqueCodigos.join(',') 
+          })
+        });
+        
+        const result = await response.json(); 
+
+        if (result.status === 'success') {
+            resultadoBox.innerHTML = buildResultTable(nome, whatsapp, result.acceptedCount, result.rejectedCodes);
+            resultadoBox.style.display = "block";
+            form.reset();
+
+        } else if (result.status === 'error_rejected_only') {
+            // Nenhum código aceito, mas mostra a lista de rejeitados
+            resultadoBox.innerHTML = buildResultTable(nome, whatsapp, 0, result.rejectedCodes, true);
+            resultadoBox.style.display = "block";
+            
+        } else {
+          // Erro genérico
+          alert(`Houve um erro ao enviar seus dados: ${result.message}.`);
+        }
+      } catch (error) {
+        alert("Houve um erro de conexão. Tente novamente ou contate o suporte.");
+      } finally {
+        // Restaura o botão
+        submitButton.disabled = false;
+        submitButton.textContent = 'Confirmar Participação';
+      }
+    });
+  </script>
+</body>
+</html>
